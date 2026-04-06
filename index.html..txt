@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+<meta charset="UTF-8">
+<title>My Hub</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  transition: 0.3s;
+}
+
+.light { background: #f2f2f2; color: black; }
+.dark { background: #111; color: white; }
+
+.header {
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+}
+
+.container {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+}
+
+.card {
+  width: 40%;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+button {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.vote { background: green; color: white; }
+.toggle { background: blue; color: white; }
+
+.contact {
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body class="light">
+
+<div class="header" id="title">🚀 اختار انت عايز ايه</div>
+
+<div style="text-align:center;">
+  <button class="toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+  <button class="toggle" onclick="toggleLang()">🌍 عربي / English</button>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2 id="wtitle">Website</h2>
+    <p id="wtext">تصميم مواقع وبرمجة</p>
+    <button class="vote" onclick="vote('w')" id="wvbtn">تصويت 👍</button>
+    <p id="wv">0</p>
+  </div>
+
+  <div class="card">
+    <h2 id="gtitle">Game</h2>
+    <p id="gtext">تصميم ألعاب ممتعة</p>
+    <button class="vote" onclick="vote('g')" id="gvbtn">تصويت 👍</button>
+    <p id="gv">0</p>
+  </div>
+
+</div>
+
+<div class="contact" style="text-align:center;">
+
+  <button onclick="showPhone()" id="phoneBtn">📞 Phone / WhatsApp</button>
+  <button onclick="showEmail()" id="emailBtn">📧 Email</button>
+  <button onclick="showPay()" id="payBtn">💳 InstaPay</button>
+
+  <p id="info"></p>
+
+</div>
+
+<script>
+
+let wv = 0;
+let gv = 0;
+let dark = false;
+let lang = "ar";
+
+function vote(type){
+  if(type === "w"){
+    wv++;
+    document.getElementById("wv").innerText = wv;
+  } else {
+    gv++;
+    document.getElementById("gv").innerText = gv;
+  }
+}
+
+function toggleTheme(){
+  dark = !dark;
+  document.body.className = dark ? "dark" : "light";
+}
+
+function toggleLang(){
+  lang = (lang === "ar") ? "en" : "ar";
+
+  if(lang === "en"){
+    document.getElementById("title").innerText = "Choose what you want";
+    document.getElementById("wtitle").innerText = "Website";
+    document.getElementById("gtitle").innerText = "Game";
+    document.getElementById("wtext").innerText = "Web development";
+    document.getElementById("gtext").innerText = "Game development";
+
+    document.getElementById("phoneBtn").innerText = "📞 Phone / WhatsApp";
+    document.getElementById("emailBtn").innerText = "📧 Email";
+    document.getElementById("payBtn").innerText = "💳 Payment";
+  }
+
+  else {
+    document.getElementById("title").innerText = "🚀 اختار انت عايز ايه";
+    document.getElementById("wtitle").innerText = "Website";
+    document.getElementById("gtitle").innerText = "Game";
+    document.getElementById("wtext").innerText = "تصميم مواقع وبرمجة";
+    document.getElementById("gtext").innerText = "تصميم ألعاب ممتعة";
+
+    document.getElementById("phoneBtn").innerText = "📞 موبايل / واتساب";
+    document.getElementById("emailBtn").innerText = "📧 الإيميل";
+    document.getElementById("payBtn").innerText = "💳 تحويل";
+  }
+}
+
+function showPhone(){
+  document.getElementById("info").innerText =
+  "📞 01032120559 (WhatsApp)";
+}
+
+function showEmail(){
+  document.getElementById("info").innerText =
+  "📧 Omar.eslam1620@gmail.com";
+}
+
+function showPay(){
+  document.getElementById("info").innerText =
+  "💳 InstaPay: sara.gamal1992@instapay";
+}
+
+</script>
+
+</body>
+</html>
